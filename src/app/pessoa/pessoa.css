@@ -1,0 +1,15 @@
+.card {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 12px 0;
+  max-width: 500px;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.card p {
+  margin: 6px 0;
+}

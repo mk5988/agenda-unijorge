@@ -1,0 +1,23 @@
+<h1>Lista de Pessoas</h1>
+
+@for (pessoa of pessoas; track pessoa.id) {
+  <div class="card">
+    <h2>{{ pessoa.nome }}</h2>
+
+    <p><strong>Curso:</strong> {{ pessoa.curso }}</p>
+
+    <p><strong>E-mail:</strong> {{ pessoa.email }}</p>
+
+    <p><strong>Vínculo:</strong> {{ pessoa.vinculo }}</p>
+
+    <p><strong>Status:</strong> {{ pessoa.ativo ? 'Ativo' : 'Inativo' }}</p>
+
+    @if (pessoa.telefone) {
+      <p><strong>Telefone:</strong> {{ pessoa.telefone }}</p>
+    } @else {
+      <p><strong>Telefone:</strong> Não informado</p>
+    }
+  </div>
+} @empty {
+  <p>Nenhuma pessoa encontrada.</p>
+}
