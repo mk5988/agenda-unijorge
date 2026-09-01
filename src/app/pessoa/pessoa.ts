@@ -61,7 +61,7 @@ export class Pessoa {
     pessoa,
     erros: validarPessoa(pessoa)
   }));
-  
+
   avisosIds = validarIdsUnicos(this.pessoas);
 
 }

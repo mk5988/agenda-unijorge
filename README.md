@@ -57,3 +57,20 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Desafio — Tipagem TypeScript
+
+Foi realizado um teste proposital de erro de tipo, alterando o valor
+`'aluno'` para `'alunno'`.
+
+O compilador identificou que `'alunno'` não pertence aos valores permitidos
+para a propriedade `vinculo`, que possui tipos
+`Pessoa`.
+
+------------------------------------------------------------------
+
+Atualmente, a lista de pessoas está armazenada diretamente dentro do componente.
+
+Se diferentes telas precisarem utilizar a mesma lista, o ideal é colocar esses
+dados em um service, permitindo que diferentes componentes utilizem a mesma
+fonte de dados.
