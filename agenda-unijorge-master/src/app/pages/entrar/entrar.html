@@ -1,0 +1,35 @@
+<main class="login-page">
+	<section class="login-story">
+		<p class="eyebrow">ÁREA DO ALUNO · UNIJORGE</p>
+		<h1>Seu próximo passo começa aqui.</h1>
+		<p class="story-copy">Acesse sua área acadêmica e encontre os serviços do campus em um só lugar.</p>
+		<div class="story-stamp"><span>U</span><strong>Aprender.<br>Conectar.<br>Avançar.</strong></div>
+		<p class="story-foot">CENTRO UNIVERSITÁRIO JORGE AMADO <span>BAHIA · BRASIL</span></p>
+	</section>
+
+	<section class="login-form-area">
+		<form class="login-form" (ngSubmit)="entrar()">
+			<div class="form-heading">
+				<p class="eyebrow">ACESSO DE MARLON</p>
+				<h2>Entrar</h2>
+				<p>Use seus dados de acesso para continuar.</p>
+			</div>
+
+			<label for="usuario">Usuário</label>
+			<input id="usuario" name="usuario" type="text" autocomplete="username" [ngModel]="usuario()" (ngModelChange)="usuario.set($event)" required>
+
+			<label for="senha">Senha</label>
+			<input id="senha" name="senha" type="password" autocomplete="current-password" [ngModel]="senha()" (ngModelChange)="senha.set($event)" required>
+
+			@if (erro()) {
+				<p class="form-error" role="alert">{{ erro() }}</p>
+			}
+
+			<button class="primary-button" type="submit" [disabled]="carregando() || !usuario() || !senha()">
+				{{ carregando() ? 'Conectando…' : 'Acessar minha conta' }}
+				<span aria-hidden="true">→</span>
+			</button>
+			<p class="demo-note"><span class="status-dot"></span> Marlon usa a conta de teste emilys no DummyJSON.</p>
+		</form>
+	</section>
+</main>

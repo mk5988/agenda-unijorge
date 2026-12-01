@@ -1,0 +1,19 @@
+<header class="topbar">
+  <a class="brand" routerLink="/eventos" aria-label="Agenda Unijorge">
+    <span class="brand-mark">U</span>
+    <span>unijorge<span class="brand-light"> / agenda</span></span>
+  </a>
+  <nav aria-label="Navegação principal">
+    <a routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/eventos" routerLinkActive="ativo">Eventos</a>
+    <a routerLink="/pessoa" routerLinkActive="ativo">Pessoas</a>
+    @if (auth.token()) {
+      <a routerLink="/perfil" routerLinkActive="ativo">Meu perfil</a>
+      <button class="nav-action" type="button" (click)="sair()">Sair</button>
+    } @else {
+      <a routerLink="/entrar" routerLinkActive="ativo">Entrar</a>
+    }
+  </nav>
+</header>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,21 @@
+import { Pipe, PipeTransform } from '@angular/core';
+import { FormaPagamento } from '../participante.model';
+
+const rotulos: Record<FormaPagamento, string> = {
+  pix: 'Pix',
+  cartao: 'Cartão de crédito',
+  boleto: 'Boleto',
+  dinheiro: 'Dinheiro',
+  '': 'Não informado'
+};
+
+@Pipe({
+  name: 'formaPagamento',
+})
+export class FormaPagamentoPipe implements PipeTransform {
+
+  transform(value: FormaPagamento | null | undefined): string {
+    if (!value) return 'Não informado';
+    return rotulos[value];
+  }
+}

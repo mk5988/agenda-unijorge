@@ -1,0 +1,50 @@
+<main class="eventos-page">
+	<header class="page-heading">
+		<div>
+			<p class="eyebrow">AGENDA ACADÊMICA</p>
+			<h1>Eventos</h1>
+		</div>
+		<p class="locale-check">{{ 49.9 | currency:'BRL' }}</p>
+	</header>
+
+	@for (evento of eventos; track evento.id) {
+		<article class="evento">
+			<div class="evento-heading">
+				<div>
+					<p class="eyebrow">{{ evento.local | uppercase }}</p>
+					<h2>{{ evento.titulo }}</h2>
+					<p class="resumo">{{ evento.descricao | resumo:40 }}</p>
+				</div>
+				<span class="vagas">{{ evento.vagas | number }} vagas</span>
+			</div>
+
+			<div class="evento-meta">
+				<p><strong>Data:</strong> {{ evento.data | date:'dd/MM/yyyy' }}</p>
+				<p><strong>Detalhe:</strong> {{ evento.data | date:"EEEE, d 'de' MMMM" }}</p>
+				<p><strong>Ingresso:</strong> {{ evento.valor | currency:'BRL' }}</p>
+			</div>
+
+			<h3>Participantes</h3>
+			@for (p of evento.participantes; track p.id) {
+				<div class="participante">
+					<span class="avatar">{{ p.descricao | iniciais }}</span>
+					<div class="participant-name">
+						<b>{{ p.descricao }}</b>
+						<span class="email">{{ p.email | mascaraEmail }}</span>
+					</div>
+					<span>{{ p.telefone | telefone }}</span>
+					<span>{{ p.formaPagamento | formaPagamento }}</span>
+				</div>
+			} @empty {
+				<p class="empty">Nenhum participante neste evento.</p>
+			}
+		</article>
+	}
+
+	<section class="pipe-examples" aria-label="Exemplos de formatação">
+		<h2>Prévia</h2>
+		<p>{{ 'semana de tecnologia da unijorge' | titulo }}</p>
+		<p>{{ eventos[0].descricao | resumo }}</p>
+		<p>{{ eventos[0].data | diasPara }}</p>
+	</section>
+</main>

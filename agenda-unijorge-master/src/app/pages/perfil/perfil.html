@@ -1,0 +1,72 @@
+<main class="profile-page">
+	@if (carregandoPerfil()) {
+		<p class="loading">Buscando seu perfil…</p>
+	} @else if (perfil(); as p) {
+		<section class="welcome-band">
+			<div>
+				<p class="eyebrow">ÁREA DO ALUNO</p>
+				<h1>Olá, {{ p.firstName }}<span>.</span></h1>
+				<p class="welcome-copy">Bom ter você por aqui. Seus dados de acesso foram confirmados.</p>
+			</div>
+			@if (p.image) {
+				<img class="profile-image" [src]="p.image" [alt]="'Foto de ' + p.firstName">
+			} @else {
+				<span class="profile-avatar">{{ p.firstName.charAt(0) }}</span>
+			}
+		</section>
+
+		<div class="profile-grid">
+			<section class="profile-details">
+				<div class="section-heading">
+					<div>
+						<p class="eyebrow">CONTA</p>
+						<h2>Meu perfil</h2>
+					</div>
+					<span class="verified"><span></span> Sessão verificada</span>
+				</div>
+				<dl>
+					<div><dt>Nome</dt><dd>{{ p.firstName }} {{ p.lastName }}</dd></div>
+					<div><dt>Usuário</dt><dd>{{ p.username }}</dd></div>
+					<div><dt>E-mail</dt><dd>{{ p.email }}</dd></div>
+					<div><dt>ID de perfil</dt><dd>#{{ p.id }}</dd></div>
+				</dl>
+			</section>
+
+			<section class="cep-panel">
+				<p class="eyebrow">SERVIÇO DOS CORREIOS</p>
+				<h2>Encontre um endereço</h2>
+				<p class="panel-copy">Consulte um CEP pela base pública do ViaCEP.</p>
+
+				<form class="cep-form" (ngSubmit)="buscarCep()">
+					<label for="cep">CEP</label>
+					<div class="cep-control">
+						<input id="cep" name="cep" inputmode="numeric" autocomplete="postal-code"
+							[ngModel]="cep()" (ngModelChange)="cep.set($event)" placeholder="00000-000" maxlength="9">
+						<button type="submit" [disabled]="buscandoCep()">
+							{{ buscandoCep() ? 'Buscando…' : 'Buscar' }}
+						</button>
+					</div>
+				</form>
+
+				@if (erroCep()) {
+					<p class="cep-error" role="alert">{{ erroCep() }}</p>
+				}
+				@if (endereco(); as e) {
+					<div class="address-result" aria-live="polite">
+						<p class="result-label">ENDEREÇO ENCONTRADO</p>
+						<strong>{{ e.rua || 'Logradouro não informado' }}</strong>
+						<span>{{ e.bairro || 'Bairro não informado' }}</span>
+						<span>{{ e.cidade }} / {{ e.uf }} <small>· {{ e.cep }}</small></span>
+					</div>
+				}
+			</section>
+		</div>
+	} @else {
+		<section class="profile-error">
+			<p class="eyebrow">SESSÃO NÃO CONFIRMADA</p>
+			<h1>Não foi possível carregar o perfil.</h1>
+			<p>Entre novamente para obter um crachá válido.</p>
+			<a routerLink="/entrar">Ir para o login <span aria-hidden="true">→</span></a>
+		</section>
+	}
+</main>
